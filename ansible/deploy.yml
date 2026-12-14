@@ -1,0 +1,12 @@
+---
+- name: Deploy Devops Application
+  hosts: localhost
+  connection: local
+  gather_facts: no
+
+  tasks:
+    - name: Start Application container
+      community.docker.docker_compose_v2:
+        project_src: /mnt/e/Personal/Learning/devops/ansible-core/ansible-simple/simple-app
+        state: present
+        build: always

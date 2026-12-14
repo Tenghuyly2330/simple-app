@@ -1,0 +1,31 @@
+services:
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+    - "3000:80"
+    depends_on:
+      - backend
+  
+  backend:
+    build: ./backend
+    container_name: backend
+    ports:
+    - "6000:6000"
+    depends_on:
+      - database
+
+  database:
+    image: mysql:8.0
+    container_name: database
+    environment:
+      MYSQL_ROOT_PASSWORD: pass123
+      MYSQL_DATABASE: devops_db
+      MYSQL_USER: devops_user
+      MYSQL_PASSWORD: pass123
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+
+volumes:
+  mysql_data:
